@@ -16,7 +16,7 @@ export default function ForbiddenPage() {
           <li>如需访问更多功能，请联系管理员申请权限。</li>
         </ul>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button asChild>
+          <Button>
             <Link href="/login">返回</Link>
           </Button>
         </div>

@@ -80,7 +80,7 @@ export default function StudentBookingPage() {
     formState: { errors },
   } = useForm<BookingForm>({
     defaultValues: {
-      subject: student.enrolledSubjects[0] || "",
+      subject: student?.enrolledSubjects[0] || "",
       teacherId: "",
       notes: "",
     },
@@ -108,14 +108,14 @@ export default function StudentBookingPage() {
     setIsSubmitting(true);
     try {
       // 1. 判断是否需要审批（业务规则）
-      const isLevel1 = student.serviceLevel === "level1";
+      const isLevel1 = student?.serviceLevel === "level1";
       const needApproval = isLevel1
-        ? student.monthlyMeetingsUsed >= 2
-        : student.serviceLevel === "level2";
+        ? student?.monthlyMeetingsUsed >= 2
+        : student?.serviceLevel === "level2";
 
       // 2. 模拟提交（实际对接后端API）
       const bookingData = {
-        studentId: student.id,
+        studentId: student?.id,
         teacherId: data.teacherId,
         subject: data.subject,
         scheduledTime: selectedSlot.start,
@@ -149,9 +149,9 @@ export default function StudentBookingPage() {
 
       {/* 配额显示 */}
       <QuotaIndicator
-        serviceLevel={student.serviceLevel}
-        usedCount={student.monthlyMeetingsUsed}
-        monthlyLimit={student.serviceLevel === "level1" ? 2 : Infinity}
+        serviceLevel={student?.serviceLevel}
+        usedCount={student?.monthlyMeetingsUsed}
+        monthlyLimit={student?.serviceLevel === "level1" ? 2 : Infinity}
       />
 
       {/* 预约表单 */}
@@ -170,7 +170,7 @@ export default function StudentBookingPage() {
             className="w-full px-3 py-2 border border-gray-300 rounded-md"
             aria-required="true"
           >
-            {student.enrolledSubjects.map((subj) => (
+            {student?.enrolledSubjects.map((subj) => (
               <option key={subj} value={subj}>
                 {subj}
               </option>
